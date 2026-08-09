@@ -1,0 +1,186 @@
+name: "🧭 Épica"
+description: "Propón una capacidad amplia que agrupe historias relacionadas y entregue valor al producto. Uso exclusivo del Product Owner."
+title: "[EPIC] "
+type: "Epic"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Definición de la épica
+
+        > **Responsable:** Product Owner. Utiliza una épica para agrupar historias de usuario relacionadas bajo un objetivo de producto común.
+
+        Redacta información concreta, verificable y alineada con la visión de **Nexus Battles VI**. Después de crearla, completa en el panel lateral los campos **Priority**, **Team**, **Module** y **RF Traceability**.
+
+  - type: input
+    id: epic_name
+    attributes:
+      label: Nombre funcional de la épica
+      description: Usa un nombre breve que describa la capacidad o el resultado, no una tarea técnica.
+      placeholder: "Ej.: Gestión del inventario del jugador"
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+      description: Explica qué resultado de producto se busca y para quién.
+      placeholder: "Permitir que los jugadores administren los objetos obtenidos para preparar sus estrategias de combate."
+    validations:
+      required: true
+
+  - type: textarea
+    id: purpose_value
+    attributes:
+      label: Propósito y valor para el usuario
+      description: Describe el problema u oportunidad y el valor que recibirá el usuario al resolverlo.
+      placeholder: |
+        Problema actual: ...
+        Usuario beneficiado: ...
+        Valor esperado: ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: actors
+    attributes:
+      label: Actores involucrados
+      description: Selecciona todos los roles que reciben valor o participan en esta capacidad.
+      multiple: true
+      options:
+        - Visitante
+        - Jugador
+        - Moderador
+        - Maestro de Juego
+        - Administrador de Torneo
+        - Presentador de Torneo
+        - Administrador
+        - Superadministrador
+        - Soporte humano
+        - Sistema o servicio externo
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+      description: Describe el escenario de uso, antecedentes y condiciones relevantes.
+      placeholder: |
+        Situación actual: ...
+        Cuándo se utiliza: ...
+        Condiciones relevantes: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: in_scope
+    attributes:
+      label: Alcance incluido
+      description: Enumera capacidades o resultados que sí pertenecen a esta épica.
+      placeholder: |
+        - Consultar los objetos disponibles.
+        - Equipar y desequipar objetos.
+        - Aplicar las reglas de capacidad del inventario.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Fuera de alcance
+      description: Declara explícitamente lo que no cubrirá esta épica para evitar ambigüedad.
+      placeholder: |
+        - Comercio entre jugadores.
+        - Subasta de objetos.
+        Si no aplica, escribe "No aplica" y justifica.
+    validations:
+      required: true
+
+  - type: input
+    id: rf_traceability
+    attributes:
+      label: Requisitos funcionales relacionados
+      description: Indica identificadores exactos y verificables del documento de requisitos.
+      placeholder: "Ej.: RF-INV-01, RF-INV-02, RF-INV-05"
+    validations:
+      required: true
+
+  - type: textarea
+    id: business_rules
+    attributes:
+      label: Reglas de negocio y restricciones
+      description: Incluye permisos, límites, reglas del dominio y requisitos no funcionales relevantes.
+      placeholder: |
+        - Solo el propietario puede modificar su inventario.
+        - La capacidad máxima debe respetar ...
+        - El tiempo de respuesta esperado es ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: success_metrics
+    attributes:
+      label: Métricas de éxito
+      description: Define indicadores medibles para saber si la épica entregó el valor esperado.
+      placeholder: |
+        - Al menos el 95 % de las operaciones válidas finalizan sin error.
+        - El jugador completa la operación principal en un máximo de ...
+        - La respuesta se entrega en menos de ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias
+      description: Identifica otras épicas, servicios, decisiones o entregables necesarios. Enlaza issues con #número cuando existan.
+      placeholder: |
+        - Depende de #123 porque ...
+        - Servicio o decisión requerida: ...
+        Si no existen, escribe "Sin dependencias identificadas".
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Riesgos y supuestos
+      description: Señala incertidumbres que puedan afectar el alcance, el valor o la entrega.
+      placeholder: |
+        Riesgo: ...
+        Impacto: ...
+        Mitigación: ...
+        Supuesto: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: product_vision
+    attributes:
+      label: Relación con la visión del producto
+      description: Explica cómo esta épica contribuye a la experiencia y objetivos generales de Nexus Battles VI.
+      placeholder: "Esta épica contribuye a la visión porque..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: epic_quality
+    attributes:
+      label: Lista de calidad de la épica
+      description: Confirma cada punto antes de enviar. No marques un elemento que aún no esté sustentado arriba.
+      options:
+        - label: El nombre es descriptivo y no es ambiguo.
+          required: true
+        - label: El objetivo representa un conjunto coherente de funcionalidades con valor para el usuario.
+          required: true
+        - label: El alcance incluido y el alcance excluido están delimitados.
+          required: true
+        - label: Se identificaron actores, requisitos, dependencias y riesgos.
+          required: true
+        - label: Las métricas de éxito son observables y medibles.
+          required: true
+        - label: La relación con la visión general del producto está explicada.
+          required: true
+

@@ -1,0 +1,180 @@
+name: "📖 Historia de usuario"
+description: "Define una necesidad del usuario con contexto, trazabilidad, criterios medibles y ejemplos. Uso exclusivo del Product Owner."
+title: "[HU] "
+type: "User Story"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Historia de usuario
+
+        > **Responsable de la definición:** Product Owner. **Responsables de la estimación:** Developers.
+
+        Completa la necesidad y su evidencia funcional. **No asignes Story Points:** el equipo desarrollador los acordará durante el refinamiento.
+
+        Después de crear la HU:
+
+        1. Relaciónala como sub-issue de su épica padre.
+        2. Completa los campos **Priority**, **Team**, **Module**, **User Value**, **Time Criticality**, **Risk Reduction**, **RF Traceability**, **Story Map Activity** y **Release Slice**.
+        3. Déjala en **Backlog** hasta que cumpla toda la Definition of Ready.
+
+  - type: input
+    id: epic_parent
+    attributes:
+      label: Épica padre
+      description: Escribe el número o enlace de la épica. Después de enviar, crea también la relación Parent/Sub-issue en GitHub.
+      placeholder: "#123 — Gestión del inventario del jugador"
+    validations:
+      required: true
+
+  - type: textarea
+    id: user_story
+    attributes:
+      label: Enunciado de la historia de usuario
+      description: Conserva exactamente la estructura Como / quiero / para. Identifica un usuario real, una acción concreta y el valor buscado.
+      value: |
+        Como [tipo de usuario],
+        quiero [acción o capacidad],
+        para [beneficio, necesidad u objetivo].
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto y escenario de uso
+      description: Explica cuándo surge la necesidad, qué problema existe y qué conocimiento necesita el equipo.
+      placeholder: |
+        Situación actual: ...
+        Momento o disparador: ...
+        Problema que experimenta el usuario: ...
+        Resultado esperado por el usuario: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: restrictions
+    attributes:
+      label: Restricciones y reglas de negocio
+      description: Incluye permisos, límites, validaciones, rendimiento, seguridad, accesibilidad o integraciones aplicables.
+      placeholder: |
+        - Solo puede realizar la acción el rol ...
+        - El valor permitido debe estar entre ...
+        - La respuesta debe tardar menos de ...
+        Si no aplica, escribe "No aplica" y justifica por qué.
+    validations:
+      required: true
+
+  - type: input
+    id: rf_traceability
+    attributes:
+      label: Trazabilidad a requisitos funcionales
+      description: Indica identificadores exactos del documento de requisitos. No uses descripciones vagas.
+      placeholder: "Ej.: RF-INV-03, RF-INV-04"
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Criterios de aceptación
+      description: Define condiciones claras, independientes y medibles. Usa Dado/Cuando/Entonces e incluye flujo exitoso, validación y excepción relevantes.
+      placeholder: |
+        CA-01 — Operación exitosa
+        Dado que [estado inicial verificable]
+        Cuando [acción observable]
+        Entonces [resultado medible]
+
+        CA-02 — Validación
+        Dado que ...
+        Cuando ...
+        Entonces ...
+
+        CA-03 — Excepción o límite
+        Dado que ...
+        Cuando ...
+        Entonces ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: examples_tests
+    attributes:
+      label: Ejemplos y casos de prueba de aceptación
+      description: Incluye datos concretos de entrada, precondiciones y resultados esperados que validen los criterios.
+      placeholder: |
+        Caso CP-01 — Camino feliz
+        Precondiciones: ...
+        Datos de entrada: ...
+        Pasos: ...
+        Resultado esperado: ...
+        Criterio relacionado: CA-01
+
+        Caso CP-02 — Dato inválido o caso límite
+        Precondiciones: ...
+        Datos de entrada: ...
+        Pasos: ...
+        Resultado esperado: ...
+        Criterio relacionado: CA-02
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias y bloqueos
+      description: Identifica issues, servicios, activos, decisiones o historias que deben ocurrir antes. Usa #número cuando existan.
+      placeholder: |
+        - Depende de #456 porque ...
+        - Requiere definición de ...
+        Si no existen, escribe "Sin dependencias identificadas".
+    validations:
+      required: true
+
+  - type: textarea
+    id: ux_evidence
+    attributes:
+      label: Referencias, diseño o evidencia
+      description: Adjunta enlaces a prototipos, diagramas, reglas, documentos o pantallas que reduzcan ambigüedad.
+      placeholder: |
+        - Prototipo: ...
+        - Diagrama: ...
+        - Sección del documento: ...
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Observaciones y supuestos
+      description: Registra decisiones pendientes, supuestos o aclaraciones que no encajen en las secciones anteriores.
+      placeholder: "Supuesto / observación: ..."
+
+  - type: checkboxes
+    id: po_quality
+    attributes:
+      label: Verificación del Product Owner
+      description: Confirma la calidad de la HU antes de enviarla. Estos controles se usarán como evidencia de la rúbrica.
+      options:
+        - label: La historia conserva el formato “Como [usuario], quiero [acción], para [objetivo]” y no contiene marcadores sin reemplazar.
+          required: true
+        - label: El contexto y las restricciones están descritos con precisión.
+          required: true
+        - label: La épica padre y los requisitos funcionales relacionados están identificados.
+          required: true
+        - label: Todos los criterios de aceptación son claros, medibles y verificables.
+          required: true
+        - label: Se incluyeron ejemplos o casos de prueba con resultados esperados.
+          required: true
+        - label: Las dependencias están identificadas o se declaró explícitamente que no existen.
+          required: true
+        - label: Definí el valor, la criticidad temporal y la reducción de riesgo para priorizar esta HU.
+          required: true
+        - label: No asigné Story Points; esa estimación corresponde a los Developers.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Control posterior al envío — Definition of Ready
+
+        El Scrum Master solo moverá la HU a **Ready** cuando el equipo haya confirmado además: **Story Points ∈ {1, 2, 3, 5, 8}**, tamaño máximo de 8 puntos, Team y Module definidos, prioridad justificada y todas las relaciones/campos del Project completos.
+

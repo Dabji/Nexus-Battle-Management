@@ -1,0 +1,183 @@
+name: "🐞 Reporte de defecto"
+description: "Registra un comportamiento incorrecto con pasos reproducibles, impacto, trazabilidad y validación esperada."
+title: "[BUG] "
+type: "Bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Reporte de defecto
+
+        Incluye información reproducible y elimina datos personales, credenciales, tokens o secretos de las capturas y registros. Después de crear el issue, completa **Priority**, **Team**, **Module**, **Sprint** y **Assignees** según corresponda.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Resumen del defecto
+      description: Describe qué falla, dónde ocurre y bajo qué condición, en una sola frase.
+      placeholder: "Ej.: El inventario permite equipar un objeto cuando ya alcanzó su capacidad máxima"
+    validations:
+      required: true
+
+  - type: textarea
+    id: related_work
+    attributes:
+      label: Historia, épica o requisito relacionado
+      description: Enlaza la HU, épica, PR o requisito afectado. Usa #número cuando exista.
+      placeholder: |
+        HU: #...
+        Épica: #...
+        RF: RF-...
+        PR o versión que introdujo el cambio: ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Entorno afectado
+      multiple: true
+      options:
+        - Producción
+        - Staging o QA
+        - Desarrollo
+        - Integración continua
+        - Local
+        - Otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment_details
+    attributes:
+      label: Detalles del entorno
+      description: Incluye versión/build, navegador o cliente, sistema operativo, dispositivo y configuración relevante.
+      placeholder: |
+        Versión o commit: ...
+        Navegador/cliente: ...
+        Sistema operativo/dispositivo: ...
+        Configuración relevante: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Precondiciones y datos de prueba
+      description: Describe el estado inicial y usa datos no sensibles que permitan reproducir el problema.
+      placeholder: |
+        Usuario/rol de prueba: ...
+        Estado inicial: ...
+        Datos necesarios: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: Pasos para reproducir
+      description: Escribe una secuencia numerada, mínima y exacta.
+      placeholder: |
+        1. Iniciar sesión como ...
+        2. Ir a ...
+        3. Seleccionar ...
+        4. Observar ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Comportamiento actual
+      description: Describe exactamente lo observado, incluidos mensajes y resultados incorrectos.
+      placeholder: "El sistema..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Comportamiento esperado
+      description: Define el resultado correcto y enlázalo con el criterio o requisito que lo sustenta.
+      placeholder: "El sistema debe... de acuerdo con CA-... / RF-..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impacto funcional
+      description: Selecciona el impacto observado. La prioridad final se decidirá en el backlog considerando valor, urgencia y riesgo.
+      options:
+        - Bloqueante — impide continuar y no existe alternativa
+        - Alto — función principal incorrecta o pérdida significativa de valor
+        - Medio — función afectada con alternativa disponible
+        - Bajo — impacto menor, visual o poco frecuente
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Frecuencia
+      options:
+        - Siempre (100 %)
+        - Frecuente (más del 50 %)
+        - Intermitente (menos del 50 %)
+        - Ocurrió una vez
+        - Desconocida
+    validations:
+      required: true
+
+  - type: textarea
+    id: users_scope
+    attributes:
+      label: Usuarios y alcance afectados
+      description: Indica roles, módulos, datos o flujos afectados y si existe una solución temporal.
+      placeholder: |
+        Roles afectados: ...
+        Módulos o flujos afectados: ...
+        Alcance estimado: ...
+        Solución temporal: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia
+      description: Arrastra capturas, video o registros sanitizados. Incluye marcas de tiempo e identificadores útiles.
+      placeholder: |
+        Captura/video: ...
+        Registro sanitizado: ...
+        Fecha y hora con zona horaria: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Criterios para verificar la corrección
+      description: Define cómo QA/PO confirmará la solución y qué regresiones deben comprobarse.
+      placeholder: |
+        Dado que ...
+        Cuando ...
+        Entonces ...
+
+        Regresiones a validar:
+        - ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: report_quality
+    attributes:
+      label: Verificación del reporte
+      options:
+        - label: Busqué issues existentes y no encontré un duplicado abierto.
+          required: true
+        - label: Los pasos permiten reproducir el defecto y diferencian el resultado actual del esperado.
+          required: true
+        - label: Eliminé credenciales, tokens, datos personales y demás información sensible de la evidencia.
+          required: true
+

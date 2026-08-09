@@ -1,0 +1,118 @@
+name: "🛠️ Tarea técnica"
+description: "Descompón una historia de usuario en una unidad de trabajo concreta, verificable y asignable."
+title: "[TASK] "
+type: "Task"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Tarea técnica
+
+        > **Responsable:** Developers. Una tarea describe trabajo técnico necesario para completar una HU; no reemplaza el valor ni los criterios de aceptación de la historia.
+
+        Después de crearla, relaciónala como sub-issue de la HU y completa **Team**, **Module**, **Sprint** y **Assignees** en el Project.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Historia de usuario padre
+      description: Indica la HU que requiere este trabajo. Después de enviar, crea también la relación Parent/Sub-issue en GitHub.
+      placeholder: "#234 — Como jugador, quiero..."
+    validations:
+      required: true
+
+  - type: input
+    id: objective
+    attributes:
+      label: Objetivo técnico
+      description: Expresa un resultado terminado y verificable, no una actividad genérica.
+      placeholder: "Ej.: Implementar la validación de capacidad máxima del inventario"
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical_context
+    attributes:
+      label: Contexto técnico
+      description: Explica por qué se necesita, qué decisión previa aplica y qué parte de la HU soporta.
+      placeholder: |
+        Necesidad técnica: ...
+        Criterio de aceptación soportado: CA-...
+        Decisión o restricción aplicable: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance y componentes afectados
+      description: Enumera componentes, capas, servicios, datos o interfaces que se modificarán.
+      placeholder: |
+        Incluye:
+        - ...
+
+        No incluye:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Enfoque o pasos de implementación
+      description: Registra el plan técnico suficiente para ejecutar y revisar la tarea.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: completion
+    attributes:
+      label: Condiciones de finalización
+      description: Define resultados objetivos que permitan cerrar esta tarea sin ambigüedad.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: tests
+    attributes:
+      label: Pruebas y evidencia esperada
+      description: Especifica cómo se verificará el trabajo y qué evidencia se enlazará.
+      placeholder: |
+        Pruebas: ...
+        Datos o escenarios: ...
+        Evidencia esperada: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias y riesgos técnicos
+      description: Enlaza bloqueos con #número. Si no existen, decláralo explícitamente.
+      placeholder: |
+        Dependencia: ...
+        Riesgo: ...
+        Mitigación: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: task_ready
+    attributes:
+      label: Preparación de la tarea
+      options:
+        - label: Está vinculada a una HU y a un criterio de aceptación concreto.
+          required: true
+        - label: El alcance, la verificación y las dependencias están claros.
+          required: true
+        - label: Es suficientemente pequeña para completarse dentro del Sprint asignado.
+          required: true
+

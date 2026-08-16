@@ -1,0 +1,229 @@
+name: "⚙️ Enabler técnico"
+description: "Capacidad técnica, arquitectónica, de infraestructura, exploración, seguridad o calidad que habilita historias o épicas o reduce un riesgo relevante."
+title: "[EN] "
+type: "Enabler"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Enabler técnico
+
+        Utiliza este formulario para una capacidad habilitadora con criterios y evidencia propios. No lo uses para una actividad pequeña de implementación ni para sustituir una User Story con valor funcional directo.
+
+  - type: input
+    id: enabler_name
+    attributes:
+      label: Nombre funcional del Enabler
+      description: Resume la capacidad habilitadora o el riesgo que se reducirá.
+      placeholder: "Ej.: Automatización de pruebas de contrato entre módulos"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoría
+      options:
+        - Arquitectura
+        - Infraestructura
+        - Exploración o Spike
+        - Seguridad o Cumplimiento
+        - Calidad o Pruebas
+        - Observabilidad
+        - Plataforma
+        - Integración
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical_objective
+    attributes:
+      label: Objetivo técnico
+      description: Define el resultado técnico terminado y verificable.
+      placeholder: "Al finalizar, el equipo podrá..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_risk_uncertainty
+    attributes:
+      label: Problema, riesgo o incertidumbre
+      description: Explica la situación que justifica el Enabler y su impacto si no se atiende.
+      placeholder: |
+        Situación actual: ...
+        Riesgo o incertidumbre: ...
+        Impacto: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: enabled_capability
+    attributes:
+      label: Capacidad habilitada
+      description: Indica qué trabajo, decisión o resultado será posible gracias al Enabler.
+      placeholder: "Este Enabler permitirá..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: beneficiaries
+    attributes:
+      label: Epics y User Stories beneficiadas
+      description: Relaciona las Epics o HU beneficiadas. Usa referencias verificables cuando existan.
+      placeholder: |
+        Epic: #...
+        User Stories: #..., #...
+    validations:
+      required: true
+
+  - type: input
+    id: parent_epic
+    attributes:
+      label: Epic padre
+      description: Indica la Epic padre o declara explícitamente que la decisión del Product Owner está pendiente.
+      placeholder: "#... o Pendiente de decisión del Product Owner"
+    validations:
+      required: true
+
+  - type: input
+    id: requirements_traceability
+    attributes:
+      label: RF/RNF relacionados
+      description: Escribe identificadores exactos. Si no aplica, indícalo y justifica en Observaciones.
+      placeholder: "Ej.: RNF-12, RF-08"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+      description: Registra antecedentes, restricciones y decisiones conocidas.
+      placeholder: |
+        Antecedentes: ...
+        Restricciones: ...
+        Decisiones relacionadas: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: in_scope
+    attributes:
+      label: Alcance incluido
+      description: Enumera los resultados que forman parte del Enabler.
+      placeholder: |
+        - ...
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Fuera de alcance
+      description: Declara qué no será resuelto por este Enabler.
+      placeholder: |
+        - ...
+        Si no aplica, escribe "No aplica" y justifica.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Criterios de aceptación medibles
+      description: Define condiciones técnicas observables que demuestren la capacidad o reducción de riesgo.
+      placeholder: |
+        CA-01 — ...
+        Dado que ...
+        Cuando ...
+        Entonces ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_evidence
+    attributes:
+      label: Evidencia esperada
+      description: Define los reportes, pruebas, diagramas, decisiones o demostraciones requeridos.
+      placeholder: |
+        - Reporte de prueba: ...
+        - Diagrama o decisión: ...
+        - Evidencia sanitizada: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias
+      description: Identifica relaciones Blocked by/Blocking, decisiones, servicios o entregables requeridos.
+      placeholder: |
+        Blocked by: #...
+        Blocking: #...
+        Si no existen, escribe "Sin dependencias identificadas".
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks_assumptions
+    attributes:
+      label: Riesgos y supuestos
+      placeholder: |
+        Riesgo: ...
+        Mitigación: ...
+        Supuesto: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback_strategy
+    attributes:
+      label: Estrategia de reversión
+      description: Explica cómo volver a un estado seguro. Si no aplica, justifica por qué.
+      placeholder: |
+        Disparador de reversión: ...
+        Procedimiento: ...
+        Verificación posterior: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: observations
+    attributes:
+      label: Observaciones
+      description: Registra decisiones pendientes, aclaraciones o justificaciones adicionales.
+      placeholder: "Observación: ..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: enabler_quality
+    attributes:
+      label: Verificación del Enabler
+      options:
+        - label: El Enabler habilita varias historias o reduce un riesgo relevante.
+          required: true
+        - label: No es solamente una actividad pequeña de implementación.
+          required: true
+        - label: Tiene Epic padre identificada o pendiente explícitamente.
+          required: true
+        - label: Los criterios son verificables.
+          required: true
+        - label: La evidencia esperada está definida.
+          required: true
+        - label: Las dependencias están identificadas.
+          required: true
+        - label: Puede estimarse por Developers.
+          required: true
+        - label: El alcance cabe en un máximo de 8 SP o debe dividirse.
+          required: true
+        - label: No sustituye una User Story con valor funcional directo.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Configuración posterior en el Project
+
+        Después de crear el Enabler, completa según corresponda: **Parent issue**, **Priority**, **Team**, **Module**, **Story Points**, **User Value**, **Time Criticality**, **Risk Reduction**, **Sprint**, **RF Traceability** y **Release Slice**. Los Developers estiman Story Points; no establezcas un valor por defecto. **WSJF** se calcula después de esa estimación y no se diligencia manualmente como dato inicial del Product Owner.

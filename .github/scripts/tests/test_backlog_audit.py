@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import io
 import json
 import os
 import re
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
 
@@ -29,6 +31,14 @@ class FixtureCase(unittest.TestCase):
 
 
 class ParserTests(FixtureCase):
+    @staticmethod
+    def issue_field_node(name: str, typename: str, payload: dict) -> dict:
+        return {
+            "__typename": "ProjectV2ItemIssueFieldValue",
+            "field": {"id": f"field-{name.casefold()}", "name": name},
+            "issueFieldValue": {"__typename": typename, **payload},
+        }
+
     def test_fixture_contains_fifteen_synthetic_items(self) -> None:
         self.assertIs(self.snapshot.get("synthetic"), True)
         self.assertEqual(15, len(self.snapshot["items"]))
@@ -46,13 +56,175 @@ class ParserTests(FixtureCase):
 
     def test_field_state_distinguishes_empty_value(self) -> None:
         state, value = audit.field_state(self.snapshot, self.item(1015), "Team")
-        self.assertEqual(("empty", None), (state, value))
+        self.assertEqual(("field_empty", ""), (state, value))
 
     def test_field_state_distinguishes_absent_field(self) -> None:
         changed = copy.deepcopy(self.snapshot)
         changed["project_fields"] = [field for field in changed["project_fields"] if field["name"] != "Team"]
         state, value = audit.field_state(changed, self.item(1001), "Team")
-        self.assertEqual(("absent", None), (state, value))
+        self.assertEqual(("field_unavailable", None), (state, value))
+
+    def test_issue_field_text_value_is_unwrapped(self) -> None:
+        merged = audit.merge_field_values([self.issue_field_node("RF Traceability", "IssueFieldTextValue", {"value": "RF-TEST-01"})])
+        self.assertEqual("RF-TEST-01", merged["fields"]["RF Traceability"])
+
+    def test_issue_field_number_preserves_zero(self) -> None:
+        merged = audit.merge_field_values([self.issue_field_node("User Value", "IssueFieldNumberValue", {"value": 0})])
+        self.assertEqual(0, merged["fields"]["User Value"])
+        item = {"issue_type": "User Story", **merged, "field_values_complete": True}
+        self.assertEqual(("field_present", 0), audit.field_state(self.snapshot, item, "User Value"))
+
+    def test_issue_field_single_select_value_is_unwrapped(self) -> None:
+        merged = audit.merge_field_values([self.issue_field_node("Team", "IssueFieldSingleSelectValue", {"value": "Team Alfa", "name": "Team Alfa", "optionId": "option-team-alfa"})])
+        self.assertEqual("Team Alfa", merged["fields"]["Team"])
+
+    def test_issue_field_multi_select_value_is_normalized(self) -> None:
+        merged = audit.merge_field_values([self.issue_field_node("Tags", "IssueFieldMultiSelectValue", {"value": "Backend, API", "options": [{"id": "a", "name": "Backend"}, {"id": "b", "name": "API"}]})])
+        self.assertEqual(["Backend", "API"], merged["fields"]["Tags"])
+
+    def test_issue_field_date_value_is_unwrapped(self) -> None:
+        merged = audit.merge_field_values([self.issue_field_node("Target date", "IssueFieldDateValue", {"value": "2026-10-15"})])
+        self.assertEqual("2026-10-15", merged["fields"]["Target date"])
+
+    def test_project_and_issue_fields_are_combined(self) -> None:
+        nodes = [
+            {"__typename": "ProjectV2ItemFieldSingleSelectValue", "field": {"id": "status", "name": "Status"}, "name": "Done"},
+            self.issue_field_node("Team", "IssueFieldSingleSelectValue", {"value": "Team Beta", "name": "Team Beta"}),
+            self.issue_field_node("Module", "IssueFieldSingleSelectValue", {"value": "Torneo", "name": "Torneo"}),
+        ]
+        merged = audit.merge_field_values(nodes)
+        self.assertEqual({"Status": "Done", "Team": "Team Beta", "Module": "Torneo"}, merged["fields"])
+        self.assertEqual({"Status": "project", "Team": "issue_field", "Module": "issue_field"}, merged["field_sources"])
+
+    def test_applicable_empty_field_is_distinct(self) -> None:
+        changed = copy.deepcopy(self.snapshot)
+        next(field for field in changed["project_fields"] if field["name"] == "Team")["applicable_issue_types"] = ["User Story"]
+        item = {"issue_type": "User Story", "fields": {}, "field_values_complete": True}
+        self.assertEqual(("field_empty", None), audit.field_state(changed, item, "Team"))
+
+    def test_non_applicable_field_is_unavailable(self) -> None:
+        changed = copy.deepcopy(self.snapshot)
+        next(field for field in changed["project_fields"] if field["name"] == "Team")["applicable_issue_types"] = ["User Story"]
+        item = {"issue_type": "Task", "fields": {}, "field_values_complete": True}
+        self.assertEqual(("field_unavailable", None), audit.field_state(changed, item, "Team"))
+
+    def test_field_not_returned_is_not_empty(self) -> None:
+        item = {"issue_type": "User Story", "fields": {}, "field_values_complete": False}
+        self.assertEqual(("field_not_returned", None), audit.field_state(self.snapshot, item, "Team"))
+
+    def test_incomplete_or_unobserved_connection_is_not_complete(self) -> None:
+        self.assertFalse(audit.connection_complete({"pageInfo": {"hasNextPage": True, "endCursor": "next"}}))
+        self.assertFalse(audit.connection_complete({}))
+        self.assertTrue(audit.connection_complete({"pageInfo": {"hasNextPage": False, "endCursor": None}}))
+
+    def test_issue_field_wrapper_without_payload_is_not_returned(self) -> None:
+        merged = audit.merge_field_values([{"__typename": "ProjectV2ItemIssueFieldValue", "field": {"id": "team", "name": "Team"}, "issueFieldValue": None}])
+        self.assertEqual("field_not_returned", merged["field_states"]["Team"])
+        self.assertNotIn("Team", merged["fields"])
+
+    def test_name_conflict_prefers_issue_field_and_records_source(self) -> None:
+        nodes = [
+            {"__typename": "ProjectV2ItemFieldTextValue", "field": {"id": "project-team", "name": "Team"}, "text": "Project Team"},
+            self.issue_field_node("Team", "IssueFieldTextValue", {"value": "Organization Team"}),
+        ]
+        merged = audit.merge_field_values(nodes)
+        self.assertEqual("Organization Team", merged["fields"]["Team"])
+        self.assertEqual("issue_field", merged["field_sources"]["Team"])
+        self.assertEqual([{"name": "Team", "sources": ["issue_field", "project"], "selected_source": "issue_field"}], merged["field_conflicts"])
+
+    def test_query_requests_issue_field_wrapper_and_completeness(self) -> None:
+        for typename in ("ProjectV2ItemIssueFieldValue", "IssueFieldDateValue", "IssueFieldMultiSelectValue", "IssueFieldNumberValue", "IssueFieldSingleSelectValue", "IssueFieldTextValue"):
+            self.assertIn(typename, audit.PROJECT_ITEMS_QUERY)
+        self.assertEqual(25, audit.PROJECT_ITEM_PAGE_SIZE)
+        self.assertEqual(50, audit.PROJECT_FIELD_VALUE_PAGE_SIZE)
+        self.assertIn("items(first: $itemPageSize", audit.PROJECT_ITEMS_QUERY)
+        self.assertIn("fieldValues(first: $fieldValuePageSize)", audit.PROJECT_ITEMS_QUERY)
+        self.assertIn("pageInfo { hasNextPage endCursor }", audit.PROJECT_ITEMS_QUERY)
+        self.assertIn("fields(first: 100, after: $fieldCursor)", audit.PROJECT_METADATA_QUERY)
+        self.assertNotIn("items(", audit.PROJECT_METADATA_QUERY)
+        self.assertNotIn("fields(first:", audit.PROJECT_ITEMS_QUERY)
+
+    def test_project_multi_select_metadata_uses_schema_alias(self) -> None:
+        self.assertIn("... on ProjectV2MultiSelectField {\n            options: multiSelectOptions { id name }", audit.PROJECT_METADATA_QUERY)
+        self.assertNotIn("... on ProjectV2MultiSelectField {\n            options {", audit.PROJECT_METADATA_QUERY)
+        self.assertIn("... on ProjectV2SingleSelectField {\n            options { id name }", audit.PROJECT_METADATA_QUERY)
+        self.assertIn("... on ProjectV2ItemFieldMultiSelectValue", audit.PROJECT_ITEMS_QUERY)
+        self.assertIn("... on IssueFieldMultiSelectValue", audit.PROJECT_ITEMS_QUERY)
+
+    def test_live_parser_combines_project_and_issue_field_wrappers(self) -> None:
+        issue_field_node = self.issue_field_node
+
+        class FakeClient:
+            calls: list[tuple[str, dict]] = []
+
+            def __init__(self, token: str) -> None:
+                self.token = token
+
+            def graphql(self, query: str, variables: dict) -> dict:
+                self.calls.append((query, variables))
+                if "ProjectMetadata" in query:
+                    return {
+                        "organization": {
+                            "projectV2": {
+                                "id": "project-1",
+                                "title": "Synthetic Project",
+                                "fields": {
+                                    "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                    "nodes": [
+                                        {"id": "status", "name": "Status", "dataType": "SINGLE_SELECT"},
+                                        {"id": "team", "name": "Team", "dataType": "SINGLE_SELECT"},
+                                        {"id": "module", "name": "Module", "dataType": "SINGLE_SELECT"},
+                                    ],
+                                },
+                            }
+                        }
+                    }
+                if "ProjectItems" in query:
+                    return {
+                        "organization": {
+                            "projectV2": {
+                                "items": {
+                                    "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                    "nodes": [{
+                                        "id": "item-2001",
+                                        "type": "ISSUE",
+                                        "content": {"__typename": "Issue", "number": 2001, "title": "Synthetic", "body": "Synthetic body", "state": "OPEN", "issueType": {"name": "User Story"}},
+                                        "fieldValues": {
+                                            "pageInfo": {"hasNextPage": False},
+                                            "nodes": [
+                                                {"__typename": "ProjectV2ItemFieldSingleSelectValue", "field": {"id": "status", "name": "Status"}, "name": "Backlog"},
+                                                issue_field_node("Team", "IssueFieldSingleSelectValue", {"value": "Team Alfa", "name": "Team Alfa"}),
+                                                issue_field_node("Module", "IssueFieldSingleSelectValue", {"value": "Torneo", "name": "Torneo"}),
+                                            ],
+                                        },
+                                    }],
+                                },
+                            }
+                        }
+                    }
+                return {"repository": {"issues": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}
+
+            def rest_pages(self, path: str) -> list:
+                return []
+
+        FakeClient.calls = []
+        with mock.patch.dict(os.environ, {"GH_TOKEN": "synthetic-token"}, clear=True), mock.patch.object(audit, "GitHubClient", FakeClient), mock.patch.object(audit, "progress") as progress_mock:
+            snapshot = audit.load_live("Synthetic-Org", "management-sample", 1, "metrics")
+        item = snapshot["items"][0]
+        self.assertEqual({"Status": "Backlog", "Team": "Team Alfa", "Module": "Torneo"}, item["fields"])
+        self.assertEqual({"Status": "project", "Team": "issue_field", "Module": "issue_field"}, item["field_sources"])
+        self.assertTrue(item["field_values_complete"])
+        metadata_calls = [variables for query, variables in FakeClient.calls if "ProjectMetadata" in query]
+        item_calls = [variables for query, variables in FakeClient.calls if "ProjectItems" in query]
+        self.assertEqual(1, len(metadata_calls))
+        self.assertEqual(1, len(item_calls))
+        self.assertEqual(25, item_calls[0]["itemPageSize"])
+        self.assertEqual(50, item_calls[0]["fieldValuePageSize"])
+        self.assertIs(item_calls[0]["includeBody"], False)
+        progress_text = " ".join(str(call.args[0]) for call in progress_mock.call_args_list)
+        self.assertIn("Metadata del Project consultada", progress_text)
+        for private_value in ("Synthetic", "Team Alfa", "Torneo", "management-sample"):
+            self.assertNotIn(private_value, progress_text)
 
     def test_cursor_pagination_collects_all_pages(self) -> None:
         pages = {None: ([1, 2], "a", True), "a": ([3], None, False)}
@@ -61,6 +233,20 @@ class ParserTests(FixtureCase):
     def test_cursor_pagination_rejects_cycle(self) -> None:
         with self.assertRaises(audit.AuditError):
             audit.paginate(lambda cursor: ([1], "same", True))
+
+    def test_cursor_pagination_rejects_null_cursor_with_next_page(self) -> None:
+        with self.assertRaisesRegex(audit.AuditError, "cursor inválido"):
+            audit.paginate(lambda cursor: ([1], None, True))
+
+    def test_cursor_pagination_supports_more_than_108_items(self) -> None:
+        pages = {
+            None: (list(range(25)), "p2", True),
+            "p2": (list(range(25, 50)), "p3", True),
+            "p3": (list(range(50, 75)), "p4", True),
+            "p4": (list(range(75, 100)), "p5", True),
+            "p5": (list(range(100, 113)), None, False),
+        }
+        self.assertEqual(list(range(113)), audit.paginate(lambda cursor: pages[cursor]))
 
     def test_invalid_json_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -100,6 +286,7 @@ class ValidateTests(FixtureCase):
         encoded = json.dumps(report, ensure_ascii=False)
         self.assertNotIn('"body"', encoded)
         self.assertNotIn("Crear una capacidad verificable", encoded)
+        self.assertNotIn("PRIVATE KEY", encoded)
 
 
 class QualityTests(FixtureCase):
@@ -138,7 +325,15 @@ class QualityTests(FixtureCase):
         changed["project_fields"] = [field for field in changed["project_fields"] if field["name"] != "Priority"]
         rows = audit.run_quality(changed)
         row = next(entry for entry in rows if entry["issue_number"] == 1001 and entry["check_id"] == "field_priority")
-        self.assertIn("no existe", row["message"])
+        self.assertIn("no está disponible", row["message"])
+
+    def test_not_returned_field_has_distinct_message(self) -> None:
+        changed = copy.deepcopy(self.snapshot)
+        item = next(entry for entry in changed["items"] if entry["number"] == 1001)
+        item["fields"].pop("Team")
+        item["field_values_complete"] = False
+        row = next(entry for entry in audit.run_quality(changed) if entry["issue_number"] == 1001 and entry["check_id"] == "field_team")
+        self.assertIn("no devolvió información suficiente", row["message"])
 
     def test_structured_bug_is_not_user_story(self) -> None:
         self.assertEqual([], self.findings(1010))
@@ -193,6 +388,59 @@ class MetricsTests(FixtureCase):
 
 
 class OutputAndSecurityTests(FixtureCase):
+    def test_timeout_error_is_sanitized(self) -> None:
+        with mock.patch.object(audit, "urlopen", side_effect=TimeoutError("Bearer leaked-timeout-value")):
+            with self.assertRaisesRegex(audit.AuditError, "GitHub API excedió el tiempo máximo de respuesta") as raised:
+                audit.GitHubClient._open_json(mock.Mock())
+        self.assertNotIn("leaked-timeout-value", str(raised.exception))
+
+    def test_url_error_only_exposes_safe_category(self) -> None:
+        error = audit.URLError(ValueError("Authorization: Bearer leaked-network-value"))
+        with mock.patch.object(audit, "urlopen", side_effect=error):
+            with self.assertRaisesRegex(audit.AuditError, r"GitHub API no disponible temporalmente \(ValueError\)") as raised:
+                audit.GitHubClient._open_json(mock.Mock())
+        self.assertNotIn("leaked-network-value", str(raised.exception))
+
+    def test_http_error_only_exposes_status_code(self) -> None:
+        error = audit.HTTPError("https://private.example/path", 503, "Bearer leaked-http-value", None, None)
+        with mock.patch.object(audit, "urlopen", side_effect=error):
+            with self.assertRaisesRegex(audit.AuditError, "GitHub API respondió HTTP 503") as raised:
+                audit.GitHubClient._open_json(mock.Mock())
+        message = str(raised.exception)
+        self.assertNotIn("private.example", message)
+        self.assertNotIn("leaked-http-value", message)
+
+    def test_graphql_errors_are_limited_and_sanitized(self) -> None:
+        client = audit.GitHubClient("synthetic-client-token")
+        response = {
+            "errors": [
+                {"message": "Authorization: Bearer leaked-authorization-value"},
+                {"message": "Variable $org is invalid"},
+                {"message": "body=leaked-body-value"},
+                {"message": "fourth-message-must-not-appear"},
+            ]
+        }
+        with mock.patch.object(client, "_open_json", return_value=response):
+            with self.assertRaises(audit.AuditError) as raised:
+                client.graphql("query SafeQuery { viewer { login } }", {"org": "private-org-value"})
+        message = str(raised.exception)
+        for secret in ("leaked-authorization-value", "leaked-body-value", "private-org-value", "synthetic-client-token", "$org", "fourth-message-must-not-appear"):
+            self.assertNotIn(secret, message)
+        self.assertIn("$REDACTED", message)
+
+    def test_progress_is_opt_in_and_contains_only_safe_categories(self) -> None:
+        disabled = io.StringIO()
+        with mock.patch.dict(os.environ, {}, clear=True), redirect_stderr(disabled):
+            audit.progress("Metadata del Project consultada.")
+        self.assertEqual("", disabled.getvalue())
+        enabled = io.StringIO()
+        with mock.patch.dict(os.environ, {"NEXUS_AUDIT_PROGRESS": "1"}, clear=True), redirect_stderr(enabled):
+            audit.progress("Página de Project items terminada; acumulado: 25.")
+        output = enabled.getvalue()
+        self.assertIn("acumulado: 25", output)
+        for forbidden in ("title", "body", "Bearer", "GH_TOKEN", "https://"):
+            self.assertNotIn(forbidden, output)
+
     def test_expected_output_names(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             report = audit.build_report("validate", self.snapshot, "fixture", True)

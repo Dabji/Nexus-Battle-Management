@@ -19,7 +19,7 @@ El programa utiliza exclusivamente la biblioteca estándar de Python.
 `--fixture RUTA` lee un snapshot sintético y sanitizado. No usa red ni requiere credenciales. Es el modo empleado por las pruebas.
 
 ```powershell
-python .github/scripts/backlog_audit.py validate `
+python -B .github/scripts/backlog_audit.py validate `
   --fixture .github/scripts/tests/fixtures/project-snapshot.json `
   --output-dir "$env:TEMP\nexus-backlog-validate" `
   --report-only
@@ -29,8 +29,12 @@ python .github/scripts/backlog_audit.py validate `
 
 `--live` consulta Issues, tipos, relaciones y valores del Project con paginación. Requiere `--org`, `--repo`, `--project-number` y una credencial de solo lectura disponible como `GH_TOKEN` o `GITHUB_TOKEN`. El valor nunca se imprime ni se almacena en los reportes.
 
+La metadata y las definiciones del Project se consultan por separado. Los items se recuperan en páginas de 25 y hasta 50 valores de campo por item; una conexión incompleta queda como `field_not_returned`. El comando `metrics` omite los bodies mediante una directiva GraphQL, mientras `validate` y `quality` los conservan porque sus controles textuales los requieren.
+
+Para diagnóstico seguro puede habilitarse `NEXUS_AUDIT_PROGRESS=1`. El progreso se escribe únicamente en `stderr` con categorías y conteos acumulados; no incluye títulos, bodies, valores de campos, tokens ni URLs.
+
 ```powershell
-python .github/scripts/backlog_audit.py quality `
+python -B .github/scripts/backlog_audit.py quality `
   --live `
   --org Nexus-Battle-VI `
   --repo Nexus-Battle-VI/Nexus-Battle-Management `
@@ -81,10 +85,14 @@ La App requerirá únicamente los permisos de lectura que se confirmen para Meta
 ## Pruebas locales
 
 ```powershell
-python -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
+python -B -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
 ```
 
 Las pruebas cubren parser, validación, calidad, métricas, determinismo y controles estáticos de solo lectura.
+
+### Estados de campos
+
+El auditor conserva la procedencia `project` o `issue_field` y distingue `field_unavailable`, `field_not_returned`, `field_empty` y `field_present`. Una respuesta incompleta nunca se interpreta como campo vacío; `0` es un valor presente. Si ambas fuentes exponen el mismo nombre, el Issue Field organizacional prevalece de forma determinista y el conflicto queda registrado en el snapshot interno, no en los artifacts.
 
 ## Política report-only
 

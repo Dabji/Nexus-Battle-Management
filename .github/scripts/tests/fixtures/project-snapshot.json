@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "generated_at": "2026-01-15T12:00:00Z",
+  "organization": "Synthetic-Org",
+  "repository": "Synthetic-Org/management-sample",
+  "project_number": 1,
+  "project_title": "Synthetic Product Management",
+  "project_fields": [
+    {"name": "Priority", "id": "field-priority", "type": "SINGLE_SELECT"},
+    {"name": "Team", "id": "field-team", "type": "SINGLE_SELECT"},
+    {"name": "Module", "id": "field-module", "type": "SINGLE_SELECT"},
+    {"name": "Story Points", "id": "field-sp", "type": "NUMBER"},
+    {"name": "User Value", "id": "field-uv", "type": "NUMBER"},
+    {"name": "Time Criticality", "id": "field-tc", "type": "NUMBER"},
+    {"name": "Risk Reduction", "id": "field-rr", "type": "NUMBER"},
+    {"name": "RF Traceability", "id": "field-rf", "type": "TEXT"},
+    {"name": "Story Map Activity", "id": "field-story-map", "type": "SINGLE_SELECT"},
+    {"name": "Release Slice", "id": "field-release", "type": "SINGLE_SELECT"},
+    {"name": "Status", "id": "field-status", "type": "SINGLE_SELECT"},
+    {"name": "Sprint", "id": "field-sprint", "type": "ITERATION"}
+  ],
+  "items": [
+    {
+      "number": 1001,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU sintética válida",
+      "body": "## Enunciado\nComo persona usuaria, quiero consultar un recurso, para completar un objetivo.\n## Contexto y escenario de uso\nEscenario controlado.\n## Restricciones y reglas de negocio\nSolo datos autorizados.\n## Trazabilidad\nRF-TEST-01.\n## Criterios de aceptación\nDado que existe el recurso, cuando se consulta, entonces se muestra.\n## Ejemplo o caso de prueba\nCaso de prueba CP-01.\n## Dependencias\nSin dependencias identificadas.",
+      "state": "OPEN",
+      "parent": {"number": 9001, "issue_type": "Epic"},
+      "fields": {"Priority": "P1", "Team": "Team Alfa", "Module": "Módulo A", "Story Points": 5, "User Value": 8, "Time Criticality": 5, "Risk Reduction": 4, "RF Traceability": "RF-TEST-01", "Story Map Activity": "Consultar", "Release Slice": "MVP", "Status": "Backlog"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1002,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU sintética sin Epic",
+      "body": "Como persona usuaria, quiero registrar una preferencia, para recuperarla. Contexto y escenario de uso. Restricciones. RF-TEST-02. Criterios de aceptación. Ejemplo de caso de prueba. Dependencias: ninguna.",
+      "state": "OPEN",
+      "parent": null,
+      "fields": {"Priority": "P2", "Team": "Team Alfa", "Module": "Módulo A", "Story Points": 3, "User Value": 5, "Time Criticality": 3, "Risk Reduction": 2, "RF Traceability": "RF-TEST-02", "Story Map Activity": "Registrar", "Release Slice": "Release 2", "Status": "Backlog"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1003,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU sintética con estimación inválida",
+      "body": "Como persona usuaria, quiero ejecutar una acción, para obtener un resultado. Contexto. Restricciones. RF-TEST-03. Criterios de aceptación. Caso de prueba. Dependencias: ninguna.",
+      "state": "OPEN",
+      "parent": {"number": 9001, "issue_type": "Epic"},
+      "fields": {"Priority": "P1", "Team": "Team Alfa", "Module": "Módulo A", "Story Points": 13, "User Value": 9, "Time Criticality": 8, "Risk Reduction": 7, "RF Traceability": "RF-TEST-03", "Story Map Activity": "Ejecutar", "Release Slice": "MVP", "Status": "Backlog"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1004,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU Ready incompleta",
+      "body": "Como persona usuaria, quiero continuar.",
+      "state": "OPEN",
+      "parent": {"number": 9002, "issue_type": "Epic"},
+      "fields": {"Priority": "P1", "Team": "Team Beta", "Module": "Módulo B", "Story Points": 3, "User Value": 7, "Time Criticality": 7, "Risk Reduction": 4, "RF Traceability": "", "Story Map Activity": "", "Release Slice": "MVP", "Status": "Ready"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1005,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU Done válida",
+      "body": "Como persona usuaria, quiero completar una operación, para recibir valor. Contexto y escenario de uso. Restricciones. RF-TEST-05. Criterios de aceptación: Dado que inicia, cuando termina, entonces se confirma. Ejemplo y caso de prueba. Dependencias: ninguna.",
+      "state": "CLOSED",
+      "parent": {"number": 9002, "issue_type": "Epic"},
+      "fields": {"Priority": "P1", "Team": "Team Alfa", "Module": "Módulo A", "Story Points": 3, "User Value": 8, "Time Criticality": 8, "Risk Reduction": 5, "RF Traceability": "RF-TEST-05", "Story Map Activity": "Completar", "Release Slice": "MVP", "Status": "Done", "Sprint": "Sprint 1"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1006,
+      "content_kind": "Issue",
+      "issue_type": "Enabler",
+      "title": "Enabler sintético válido",
+      "body": "## Objetivo técnico\nCrear una capacidad verificable.\n## Problema, riesgo o incertidumbre\nReducir un riesgo técnico.\n## Capacidad habilitada\nHabilita varias historias beneficiadas.\n## RF/RNF relacionados\nRNF-TEST-01.\n## Alcance\nIncluye una comprobación reutilizable.\n## Criterios de aceptación\nCriterios técnicos medibles.\n## Evidencia\nReporte sanitizado.\n## Dependencias\nSin dependencias.\n## Riesgos y supuestos\nRiesgo controlado.\n## Estrategia de reversión\nRollback documentado.",
+      "state": "CLOSED",
+      "parent": {"number": 9003, "issue_type": "Epic"},
+      "fields": {"Priority": "P1", "Team": "Team Beta", "Module": "Módulo B", "Story Points": 5, "RF Traceability": "RNF-TEST-01", "Release Slice": "MVP", "Status": "Done", "Sprint": "Sprint 1"},
+      "dependencies": {"blocked_by": [], "blocking": [1010]}
+    },
+    {
+      "number": 1007,
+      "content_kind": "Issue",
+      "issue_type": "Enabler",
+      "title": "Enabler sintético incompleto",
+      "body": "Objetivo técnico pendiente.",
+      "state": "OPEN",
+      "parent": null,
+      "fields": {"Priority": "", "Team": "Team Beta", "Module": "Módulo B", "Story Points": 8, "RF Traceability": "", "Release Slice": "Future", "Status": "Backlog"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1008,
+      "content_kind": "Issue",
+      "issue_type": "Task",
+      "title": "Task sintética válida",
+      "body": "Objetivo técnico subordinado y condiciones de finalización.",
+      "state": "OPEN",
+      "parent": {"number": 1001, "issue_type": "User Story"},
+      "fields": {"Team": "Team Alfa", "Module": "Módulo A", "Status": "TO-DO"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1009,
+      "content_kind": "Issue",
+      "issue_type": "Task",
+      "title": "Task sintética con SP",
+      "body": "Trabajo técnico subordinado.",
+      "state": "OPEN",
+      "parent": {"number": 1006, "issue_type": "Enabler"},
+      "fields": {"Team": "Team Beta", "Module": "Módulo B", "Story Points": 3, "Status": "In Progress"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1010,
+      "content_kind": "Issue",
+      "issue_type": "Bug",
+      "title": "Bug sintético",
+      "body": "Comportamiento actual incorrecto. Comportamiento esperado correcto. Pasos para reproducir. Evidencia sanitizada. Entorno de prueba. Impacto medio. Criterios para verificar la corrección. Regresiones a validar.",
+      "state": "CLOSED",
+      "parent": null,
+      "fields": {"Team": "Team Beta", "Module": "Módulo B", "Status": "Done", "Sprint": "Sprint 1"},
+      "dependencies": {"blocked_by": [1006], "blocking": []}
+    },
+    {
+      "number": 1011,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU Done sin Team",
+      "body": "Como persona usuaria, quiero ver un resultado, para decidir. Contexto. Restricciones. RF-TEST-11. Criterios de aceptación. Ejemplo de caso de prueba. Dependencias: ninguna.",
+      "state": "CLOSED",
+      "parent": {"number": 9004, "issue_type": "Epic"},
+      "fields": {"Priority": "P2", "Team": "", "Module": "Módulo C", "Story Points": 2, "User Value": 4, "Time Criticality": 4, "Risk Reduction": 3, "RF Traceability": "RF-TEST-11", "Story Map Activity": "Visualizar", "Release Slice": "Release 2", "Status": "Done", "Sprint": "Sprint 1"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1012,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU Done sin Sprint",
+      "body": "Como persona usuaria, quiero exportar un dato, para conservarlo. Contexto. Restricciones. RF-TEST-12. Criterios de aceptación. Caso de prueba. Dependencias: ninguna.",
+      "state": "CLOSED",
+      "parent": {"number": 9004, "issue_type": "Epic"},
+      "fields": {"Priority": "P2", "Team": "Team Gama", "Module": "Módulo C", "Story Points": 2, "User Value": 4, "Time Criticality": 4, "Risk Reduction": 3, "RF Traceability": "RF-TEST-12", "Story Map Activity": "Exportar", "Release Slice": "Release 2", "Status": "Done", "Sprint": ""},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1013,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU con dependencia nativa",
+      "body": "Como persona usuaria, quiero confirmar una acción, para continuar. Contexto. Restricciones. RF-TEST-13. Criterios de aceptación. Ejemplo de caso de prueba. Dependencias mediante Blocked by.",
+      "state": "OPEN",
+      "parent": {"number": 9005, "issue_type": "Epic"},
+      "fields": {"Priority": "P1", "Team": "Team Gama", "Module": "Módulo D", "Story Points": 5, "User Value": 6, "Time Criticality": 5, "Risk Reduction": 5, "RF Traceability": "RF-TEST-13", "Story Map Activity": "Confirmar", "Release Slice": "Future", "Status": "Backlog"},
+      "dependencies": {"blocked_by": [1006], "blocking": [1015]}
+    },
+    {
+      "number": 1014,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "Misión sintética con Unicode: áéíóú ñ 🎮",
+      "body": "Como persona usuaria, quiero completar una misión con caracteres áéíóú y ñ, para obtener una señal 🎮. Contexto y escenario de uso. Restricciones. RF-TEST-14. Criterios de aceptación. Ejemplo de caso de prueba. Dependencias: ninguna.",
+      "state": "OPEN",
+      "parent": {"number": 9005, "issue_type": "Epic"},
+      "fields": {"Priority": "P3", "Team": "Team Gama", "Module": "Módulo D", "Story Points": 1, "User Value": 3, "Time Criticality": 2, "Risk Reduction": 2, "RF Traceability": "RF-TEST-14", "Story Map Activity": "Completar misión", "Release Slice": "Future", "Status": "Backlog"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    },
+    {
+      "number": 1015,
+      "content_kind": "Issue",
+      "issue_type": "User Story",
+      "title": "HU con campos vacíos",
+      "body": "",
+      "state": "OPEN",
+      "parent": {"number": 9005, "issue_type": "Epic"},
+      "fields": {"Priority": null, "Team": "", "Module": "", "Story Points": null, "User Value": null, "Time Criticality": null, "Risk Reduction": null, "RF Traceability": "", "Story Map Activity": "", "Release Slice": "", "Status": "Backlog"},
+      "dependencies": {"blocked_by": [], "blocking": []}
+    }
+  ]
+}

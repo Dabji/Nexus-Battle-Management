@@ -1,7 +1,7 @@
 # EN-011 — Protección de datos personales, privacidad y consentimiento
 
 **Estado del paquete:** Fase 3 en ejecución (apertura formal 2026-08-19)  
-**Issue de contexto (no es autoridad académica):** [#197](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197)
+**Issue de contexto (no es autoridad académica):** [#197](https://github.com/Dabji/Nexus-Battle-Management/issues/197)
 
 ## Declaración de apertura — Fase 3
 

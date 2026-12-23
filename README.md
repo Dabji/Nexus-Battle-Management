@@ -35,15 +35,17 @@ Aquí no hay código. Está **cómo se decidió, se repartió y se aceptó cada 
 
 | | Creadas | Cerradas |
 |---|:---:|:---:|
-| Épicas | 10 | 1 |
+| Épicas | 10 | 10 |
 | Historias de usuario | 99 | **99** |
-| Habilitadores técnicos | 19 | 16 |
-| Tareas | 439 | 423 |
+| Habilitadores técnicos | 19 | 19 |
+| Tareas | 439 | 439 |
 | Errores | 6 | 6 |
-| Sin tipo asignado | 13 | 12 |
-| **Total** | **586** | **557** |
+| Sin tipo asignado | 13 | 13 |
+| **Total** | **586** | **586** |
 
-Todas las historias están cerradas, pero nueve épicas siguen abiertas: nadie las cerró formalmente. Lo dejamos a la vista.
+Cerrado no siempre significa hecho: 28 issues se cerraron como «no planificados» y cada uno conserva su motivo. El cierre final del backlog fue en diciembre de 2026, con el proyecto ya terminado.
+
+Los issues de los 15 repositorios se siguen llevando aquí.
 
 ## 🔄 Cómo trabajamos
 
@@ -166,7 +168,7 @@ Código bajo [licencia MIT](LICENSE). Proyecto académico de la Universidad Pont
 
 **Management** is the process behind Nexus Battles VI: the full backlog, the team's working agreements and the scripts that audited them.
 
-- **586 issues:** 10 epics, 99 user stories, 439 tasks, 19 enablers and 6 bugs. All 99 stories are closed.
+- **586 issues:** 10 epics, 99 user stories, 439 tasks, 19 enablers and 6 bugs. All 99 stories are closed. 28 issues were closed as "not planned", each with its reason.
 - **Three teams, three sprints**, from August to October 2026.
 - **One backlog for 14 code repositories:** pull requests had to point to their story here.
 - **Numbers before opinions:** stories were prioritized with WSJF.

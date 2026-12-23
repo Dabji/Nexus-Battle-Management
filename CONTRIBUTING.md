@@ -1,37 +1,46 @@
-# Contribución a Nexus-Battle-Management
+# 🤝 Cómo contribuir / Contributing
 
-Este es un repositorio de gestión del producto. No utiliza Pull Requests para su operación normal y no contiene código del producto. Las implementaciones y sus Pull Requests pertenecerán a los futuros repositorios de microservicios.
+---
 
-## Responsabilidades
+# 🇪🇸 Español
 
-### Product Owners
+Gracias por tu interés. **Nexus Battles VI** fue un proyecto académico de la UPB y su desarrollo principal terminó en octubre de 2026. Aun así, son bienvenidas las correcciones, las mejoras de documentación y las preguntas.
 
-Son responsables de Epics, User Stories, criterios de aceptación, Priority, User Value, Time Criticality, Risk Reduction, RF Traceability, Story Map Activity, Release Slice y aceptación funcional.
+## Antes de empezar
 
-### Developers
+- Para un error o una idea, abre primero un [issue](https://github.com/Dabji/Nexus-Battle-Management/issues) y cuéntanos el caso.
+- Una vulnerabilidad **no** va en un issue: sigue la [política de seguridad](SECURITY.md).
+- Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md).
 
-Son responsables de Story Points, Tasks técnicas, dependencias de implementación, código en los microservicios, evidencia técnica y Pull Requests externos. No asignan Story Points independientes a las Tasks.
+## Flujo de trabajo
 
-### Scrum Masters
+1. Haz un *fork* y crea una rama desde `develop`.
+2. Nombra la rama según el cambio: `feat/…`, `fix/…`, `docs/…`, `test/…` o `refactor/…`.
+3. Escribe los commits con [Conventional Commits](https://www.conventionalcommits.org/es/): `fix(management): corregir …`.
+4. Abre el Pull Request hacia `develop`, no hacia `main`.
 
-Son responsables de facilitar Refinement, verificar Definition of Ready y Definition of Done, administrar el flujo del Project y los Sprints, visibilizar impedimentos y custodiar las métricas Scrum.
+## Sobre este repositorio
 
-## Cambios administrativos
+Aquí vive el registro del proceso, no el código. Las issues históricas **no se modifican**: son la evidencia de cómo se trabajó. Para proponer cambios en el juego, usa el repositorio del servicio correspondiente.
 
-Los archivos de Management solo pueden ser modificados por Product Owners o Scrum Masters autorizados. Cuando exista autorización para publicar un cambio:
+## Qué esperamos de un Pull Request
 
-1. Se confirma un respaldo vigente y un working tree controlado.
-2. Se limita el cambio a archivos expresamente autorizados.
-3. Se validan Markdown, YAML, enlaces y ausencia de secretos.
-4. Se revisa el diff completo antes de registrar el cambio.
-5. Se crea un commit directo, atómico y descriptivo en `main`.
-6. Se solicita autorización antes del push cuando el plan de ejecución lo exija.
-7. Se verifica el contenido remoto y que ninguna Issue haya sido modificada.
+- Un solo tema, con una descripción de **qué** cambia y **por qué**.
+- Pruebas que fallarían sin tu cambio.
+- Nada presentado como terminado si no lo está.
+- Ni contraseñas, ni claves, ni tokens, ni datos personales.
 
-No se permite force push, reescritura del historial ni mezclar cambios administrativos independientes. Una reversión se realiza mediante un nuevo commit que deshaga de forma trazable el cambio anterior.
+---
+---
 
-## Trabajo funcional
+# 🇺🇸 English
 
-El contenido de las Issues no se modifica mediante commits. Epics, User Stories, Enablers, Tasks, Bugs, relaciones y campos del Project se gestionan en GitHub con los roles y controles definidos en la [política del Product Backlog](docs/governance/product-backlog-policy.md).
+Thanks for your interest. **Nexus Battles VI** was an academic project at UPB and its main development ended in October 2026. Fixes, documentation improvements and questions are still welcome.
 
-Los Pull Requests externos deben seguir la [política de trazabilidad entre repositorios](docs/governance/cross-repository-traceability.md).
+1. Open an [issue](https://github.com/Dabji/Nexus-Battle-Management/issues) first for bugs and ideas. Report vulnerabilities through the [security policy](SECURITY.md) instead.
+2. Fork the repository and branch from `develop`: `feat/…`, `fix/…`, `docs/…`.
+3. Use [Conventional Commits](https://www.conventionalcommits.org/).
+4. Keep the change small and explain it.
+5. Open the pull request against `develop`. One topic per pull request, with tests that would fail without your change.
+
+By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Never include passwords, keys, tokens or personal data.

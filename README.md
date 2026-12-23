@@ -68,6 +68,8 @@ flowchart LR
 
 <sub>Las otras cuatro historias se cerraron sin sprint asignado en el tablero.</sub>
 
+📋 El [tablero del proyecto](https://github.com/users/Dabji/projects/5) conserva estados, sprints, equipos y prioridades. Quién respondía por cada issue está en [asignaciones originales](docs/asignaciones-originales.md).
+
 ## 📚 Las diez épicas
 
 | Épica | Dónde se construyó |

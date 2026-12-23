@@ -3,7 +3,7 @@
 **Fecha de preparación:** 2026-08-19  
 **Estado:** LISTAS PARA ENVIAR (`PENDIENTE` de respuesta)  
 **Remitente sugerido:** Product Owner  
-**Destinatario:** MSc. Lenin Javier Serrano Gil (mediación docente 2026-20)  
+**Destinatario:** docente del curso (mediación docente 2026-20)  
 **Asunto sugerido:** Aclaración académica EN-011 — conservación post-eliminación y alcance de portabilidad
 
 Solo se envían **dos** preguntas. El resto de pendientes lo cierra el PO o queda como diseño técnico futuro.

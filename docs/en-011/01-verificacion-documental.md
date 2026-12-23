@@ -1,7 +1,7 @@
 # Verificación documental EN-011 (Fase 2)
 
 **Estado:** CERRADA Y CONGELADA — 2026-08-19  
-**Corpus Nivel 1:** Mediación Docente Proyecto Integrador II 2026-20 (MSc. Lenin Javier Serrano Gil)  
+**Corpus Nivel 1:** Mediación Docente Proyecto Integrador II 2026-20 (docente del curso)  
 **Regla aplicada:** profesor autoriza · Issue contextualiza · código no existe  
 
 Este archivo es el **volcado** de la verificación de Fase 2. **No es una reauditoría.** No se modifica salvo nueva documentación oficial del profesor.

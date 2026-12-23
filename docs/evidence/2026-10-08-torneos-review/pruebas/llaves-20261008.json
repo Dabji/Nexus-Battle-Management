@@ -1,0 +1,456 @@
+{
+  "kind": "VISUAL_FIXTURES_NOT_REAL_COMBAT",
+  "results": [
+    {
+      "width": 360,
+      "height": 844,
+      "theme": "light",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "theme": "light",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "theme": "light",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "theme": "dark",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "theme": "dark",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "theme": "dark",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 768,
+      "theme": "light",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 768,
+      "theme": "light",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 768,
+      "theme": "light",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 768,
+      "theme": "dark",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 768,
+      "theme": "dark",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 768,
+      "theme": "dark",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "rounds",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 768,
+      "theme": "light",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 768,
+      "theme": "light",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 768,
+      "theme": "light",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 768,
+      "theme": "dark",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 768,
+      "theme": "dark",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 768,
+      "theme": "dark",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1360,
+      "height": 768,
+      "theme": "light",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1360,
+      "height": 768,
+      "theme": "light",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1360,
+      "height": 768,
+      "theme": "light",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1360,
+      "height": 768,
+      "theme": "dark",
+      "mode": "SOLO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1360,
+      "height": 768,
+      "theme": "dark",
+      "mode": "DUO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    },
+    {
+      "width": 1360,
+      "height": 768,
+      "theme": "dark",
+      "mode": "TRIO",
+      "graph": {
+        "nodes": 14,
+        "edges": 20,
+        "failures": [],
+        "clipped": [],
+        "pageOverflow": false
+      },
+      "auto": "tree",
+      "navigation": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,68 @@
+{
+  "publishedFor": "Revisión de historias de Torneo, 8 de octubre de 2026",
+  "newTestsExecuted": false,
+  "originalBytesPreserved": true,
+  "files": [
+    {
+      "path": "capturas/hu77-registro-trio-movil-20261007.png",
+      "source": "Entregables/Plan-Torneos-3v3-Arboles-HU85-2026-10-07/evidencia/chat-D/registration-TRIO-390-dark.png",
+      "description": "Interfaz de inscripción TRIO; fixtures de QA del 7 de octubre.",
+      "bytes": 488634,
+      "sha256": "4810327aacdba5192fc91844659372250f8ba8b05379664d2cc5552bc59462f6"
+    },
+    {
+      "path": "capturas/hu78-llaves-escritorio-20261008.png",
+      "source": "output/correccion-torneos-20261008/llaves-1360-dark.png",
+      "description": "Componente de llaves adaptables, ganadores; fixtures del 8 de octubre.",
+      "bytes": 972352,
+      "sha256": "527ce5004ff4d1662763ab77c05f2904a7be56a532269c6a76d259a8820a3553"
+    },
+    {
+      "path": "capturas/hu78-llaves-movil-20261008.png",
+      "source": "output/correccion-torneos-20261008/llaves-390-light.png",
+      "description": "Llaves en móvil; fixtures del 8 de octubre.",
+      "bytes": 621392,
+      "sha256": "22c2cec610d5bf63c525fae143c116b99c49f44eb925cc552e3632c67e63f032"
+    },
+    {
+      "path": "capturas/hu79-81-arena-simulada-20261008.png",
+      "source": "output/correccion-torneos-20261008/flujo-combate-1920.png",
+      "description": "Arena capturable en ensayo simulado TRIO, seis combatientes; no es una batalla operativa.",
+      "bytes": 223486,
+      "sha256": "89209c2806fd5c93ffb6b5642388b27291c56b9bfa2c99fc9d50cec938dbc0ae"
+    },
+    {
+      "path": "capturas/hu80-final-simulada-20261008.png",
+      "source": "output/correccion-torneos-20261008/flujo-final-1920.png",
+      "description": "Grafo completo y campeón del ensayo simulado; no es resultado de un torneo operativo.",
+      "bytes": 133317,
+      "sha256": "9c1667556811cd7ccf08475f69eddc07ec36713ea77099201864f944207524f5"
+    },
+    {
+      "path": "capturas/hu80-final-ausencia-20261007.png",
+      "source": "Entregables/Plan-Torneos-3v3-Arboles-HU85-2026-10-07/evidencia/chat-D/final-1280-dark.png",
+      "description": "Componente de llaves/detalle con final por ausencia, fixtures del 7 de octubre.",
+      "bytes": 1021026,
+      "sha256": "527f58f7a048d0d439be2333c4e7fcf80e11676d74e6e4976cd53c1ae9bcef44"
+    },
+    {
+      "path": "pruebas/llaves-20261008.json",
+      "source": "output/correccion-torneos-20261008/arbol-resultados.json",
+      "description": "Registro existente de comprobaciones de llaves; VISUAL_FIXTURES_NOT_REAL_COMBAT.",
+      "bytes": 8925,
+      "sha256": "e92fad06bee4103bf2b8b0a25188f5b3f61dd80c8797109b52fe0261036d25d9"
+    },
+    {
+      "path": "pruebas/flujo-simulado-20261008.json",
+      "source": "output/correccion-torneos-20261008/flujo-video-resultados.json",
+      "description": "Registro existente del ensayo visual; SIMULATED_BROADCAST_NOT_REAL_COMBAT.",
+      "bytes": 1048,
+      "sha256": "8c34fb057d6092a1de833ea739d4a8933aa58ace1acafdc6c9bb7bda67fd4286"
+    }
+  ],
+  "limits": [
+    "Capturas originales de QA/demo. No acreditan cuentas Cognito, pagos, premios operativos ni una emisión YouTube.",
+    "Los registros se conservan como evidencia ya existente; no se ejecutaron nuevas pruebas para actualizar el tablero.",
+    "La evidencia de los PR y CI se enlaza por separado. No se atribuye un SHA de producto a las capturas sin una comprobación de equivalencia."
+  ]
+}
